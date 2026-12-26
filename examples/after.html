@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeamFlow</title>
+<style>
+/* 文字サイズ：画面名26px、名前と小見出し17px、本文14px、補助12px */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",sans-serif;font-size:14px;background:#f4f4fa;color:#1e1b4b;line-height:1.5}
+main{max-width:1160px;margin:auto;padding:24px 24px 60px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+h1{margin:0;font-size:26px;white-space:nowrap}
+h1 span{margin-left:8px;font-size:17px;font-weight:400;color:#4b5563}
+h2{margin:0;font-size:17px;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #4f46e5;outline-offset:2px}
+.btn,.primary{border-radius:8px;padding:8px 16px;white-space:nowrap}
+.btn{border:1px solid #8b8fa3;background:#fff}
+.btn:hover{background:#f4f4fa}
+.primary{border:1px solid #4f46e5;background:#4f46e5;color:#fff;font-weight:700}
+.primary:hover{background:#4338ca}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid #dcdce8;border-radius:12px;padding:16px 20px}
+.mail{color:#4b5563;overflow-wrap:anywhere}
+.box,.actions label{display:flex;align-items:center;gap:12px}
+.box{margin-top:16px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+select{border:1px solid #8b8fa3;border-radius:8px;padding:8px;background:#fff}
+.sw{width:44px;height:24px;border:0;border-radius:99px;background:#6b7280;padding:2px}
+.sw::before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw[aria-checked=true]{background:#4f46e5}.sw[aria-checked=true]::before{margin-left:20px}
+.note{margin:24px 0 0;font-size:12px;color:#4b5563}
+dialog{width:400px;max-width:calc(100vw - 32px);border:0;border-radius:12px;padding:24px;color:inherit;box-shadow:0 12px 40px #0003}
+dialog::backdrop{background:#0006}
+dialog label{display:block;margin-top:16px}
+dialog input{display:block;width:100%;margin-top:4px;border:1px solid #8b8fa3;border-radius:8px;padding:8px 12px}
+.error{min-height:18px;margin:4px 0 0;font-size:12px;color:#b91c1c}
+.buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#result{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);border-radius:8px;padding:10px 16px;background:#1e1b4b;color:#fff}
+#result:empty{display:none}
+@media(max-width:760px){main{padding:16px 16px 72px}.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="head">
+  <h1>メンバー<span id="count">4人</span></h1>
+  <button class="primary" id="openInvite">メンバーを招待</button>
+</div>
+
+<div class="grid">
+  <section class="card" data-name="佐藤 美咲">
+    <h2>佐藤 美咲</h2><div class="mail">sato@example.com</div>
+    <div class="box"><span>通知</span><button class="sw" role="switch" aria-checked="true" aria-label="佐藤 美咲の通知"></button></div>
+    <div class="actions"><label>権限 <select aria-label="佐藤 美咲の権限"><option selected>管理者</option><option>編集者</option><option>閲覧者</option></select></label><button class="btn" data-del aria-label="佐藤 美咲を削除">削除</button></div>
+  </section>
+  <section class="card" data-name="高橋 健太">
+    <h2>高橋 健太</h2><div class="mail">takahashi@example.com</div>
+    <div class="box"><span>通知</span><button class="sw" role="switch" aria-checked="false" aria-label="高橋 健太の通知"></button></div>
+    <div class="actions"><label>権限 <select aria-label="高橋 健太の権限"><option>管理者</option><option selected>編集者</option><option>閲覧者</option></select></label><button class="btn" data-del aria-label="高橋 健太を削除">削除</button></div>
+  </section>
+  <section class="card" data-name="渡辺 さくら">
+    <h2>渡辺 さくら</h2><div class="mail">watanabe@example.com</div>
+    <div class="box"><span>通知</span><button class="sw" role="switch" aria-checked="true" aria-label="渡辺 さくらの通知"></button></div>
+    <div class="actions"><label>権限 <select aria-label="渡辺 さくらの権限"><option>管理者</option><option selected>編集者</option><option>閲覧者</option></select></label><button class="btn" data-del aria-label="渡辺 さくらを削除">削除</button></div>
+  </section>
+  <section class="card" data-name="伊藤 大輔">
+    <h2>伊藤 大輔</h2><div class="mail">ito@example.com</div>
+    <div class="box"><span>通知</span><button class="sw" role="switch" aria-checked="false" aria-label="伊藤 大輔の通知"></button></div>
+    <div class="actions"><label>権限 <select aria-label="伊藤 大輔の権限"><option>管理者</option><option>編集者</option><option selected>閲覧者</option></select></label><button class="btn" data-del aria-label="伊藤 大輔を削除">削除</button></div>
+  </section>
+</div>
+<p id="empty" hidden>メンバーはいません</p>
+<p class="note">この画面は試作です。招待は送信されず、変更は再読み込みすると元に戻ります。</p>
+</main>
+<div id="result" role="status"></div>
+
+<dialog id="invite" aria-labelledby="inviteTitle">
+  <form id="inviteForm" novalidate>
+    <h2 id="inviteTitle">メンバーを招待</h2>
+    <label for="mail">メールアドレス</label>
+    <input id="mail" type="email" autocomplete="off" aria-describedby="mailError">
+    <p class="error" id="mailError" role="alert"></p>
+    <div class="buttons"><button class="btn" type="button" data-close>キャンセル</button><button class="primary">招待を送る</button></div>
+  </form>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="msg">
+  <h2 id="msg"></h2>
+  <div class="buttons"><button class="btn" data-close>キャンセル</button><button class="primary" id="yes">削除する</button></div>
+</dialog>
+
+<script>
+// 見本データだけで動く作例。サーバーには接続していない。
+const $ = id => document.getElementById(id);
+let timer;
+function showResult(text) {
+  $('result').textContent = text;
+  clearTimeout(timer);
+  timer = setTimeout(() => $('result').textContent = '', 8000);
+}
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+document.querySelectorAll('.sw').forEach(b => b.onclick = () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'));
+
+document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+  const card = b.closest('.card'), name = card.dataset.name;
+  $('msg').textContent = `${name}さんを削除しますか？`;
+  $('yes').onclick = () => {
+    $('confirmBox').close();
+    card.remove();
+    const rest = document.querySelectorAll('.card').length;
+    $('count').textContent = `${rest}人`;
+    $('empty').hidden = rest > 0;
+    $('openInvite').focus({preventScroll: true});
+    showResult(`${name}さんを削除しました`);
+  };
+  $('confirmBox').showModal();
+});
+
+function setError(text) {
+  $('mailError').textContent = text;
+  $('mail').setAttribute('aria-invalid', text !== '');
+}
+$('openInvite').onclick = () => { $('inviteForm').reset(); setError(''); $('invite').showModal(); $('mail').focus(); };
+$('inviteForm').onsubmit = e => {
+  e.preventDefault();
+  const mail = $('mail');
+  if (!mail.value || !mail.validity.valid) {
+    setError(mail.validity.valid ? 'メールアドレスを入力してください' : 'name@example.com の形で入力してください');
+    mail.focus();
+    return;
+  }
+  $('invite').close();
+  showResult('試作のため、招待は送信していません');
+};
+</script>
+</body>
+</html>
